@@ -1,0 +1,69 @@
+/* Make the dialog a touch wider so the right panel breathes */
+.sub-modal {
+  width: min(940px, 94vw);
+  min-height: 440px;
+  grid-template-columns: 1fr 1.25fr; /* a little more room for the form */
+  column-gap: 0;
+}
+
+/* LEFT PANEL: remove any inner gap and force full-cover image */
+.sub-modal__left {
+  background: #0a0b0d;
+  display: grid;
+  place-items: stretch;   /* fill the cell */
+  padding: 0;             /* no inner padding */
+}
+
+.sub-modal__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;      /* <-- cover the whole panel */
+  display: block;
+  filter: none;           /* optional: remove drop shadow for a flush edge */
+}
+
+/* RIGHT PANEL: add safer padding so inputs don't touch the edge */
+.sub-modal__right {
+  padding: clamp(20px, 3.6vw, 32px);
+  padding-right: clamp(26px, 4.8vw, 44px);   /* extra right padding */
+  position: relative;
+}
+
+/* Make the brand lock-up bigger */
+.sub-modal__logo {
+  width: clamp(180px, 28vw, 260px);  /* grows on large screens, caps at 260px */
+  height: auto;
+  margin: 6px 0 16px;
+}
+
+/* Constrain the form width so fields never run to the border */
+.sub-modal__form {
+  display: grid;
+  gap: 12px;
+  max-width: 560px;  /* prevents hugging the dialog edge */
+}
+
+.sub-modal__input {
+  width: 100%;
+  background: #0f1217;
+  color: #e8edf5;
+  border: 1px solid #2a313a;
+  border-radius: 12px;
+  padding: 12px 14px;
+  outline: none;
+}
+
+.sub-modal__input:focus {
+  border-color: #6bb7ff;
+}
+
+/* Keep it tidy on small screens */
+@media (max-width: 860px) {
+  .sub-modal {
+    grid-template-columns: 1fr;
+    width: min(680px, 94vw);
+  }
+  .sub-modal__left { display: none; }        /* hide the left image on mobile */
+  .sub-modal__right { padding: 20px; }
+  .sub-modal__form { max-width: 100%; }
+}

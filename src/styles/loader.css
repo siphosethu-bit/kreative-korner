@@ -1,0 +1,49 @@
+/* src/styles/loader.css */
+:root {
+  --kk-bg: #0a0a0a;
+  --kk-fg: #ffffff;
+  --kk-accent: #f97316; /* warm orange pop */
+}
+
+.kk-loader {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(1200px 800px at 50% 40%, #151515, var(--kk-bg));
+  color: var(--kk-fg);
+  z-index: 9999;
+  transition: opacity 600ms ease, visibility 600ms ease;
+}
+
+.kk-loader--hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.kk-loader__ring {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 6px 20px rgba(0,0,0,.45));
+}
+
+
+.kk-loader__tag {
+  position: absolute;
+  bottom: 8vh;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: .75;
+}
+
+/* accessibility: reduce motion users see a static ring */
+@media (prefers-reduced-motion: reduce) {
+  .kk-loader__ring .circular-text {
+    animation: none !important;
+  }
+}

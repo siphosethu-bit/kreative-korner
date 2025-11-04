@@ -1,0 +1,26 @@
+.circular-text {
+  margin: 0 auto;
+  border-radius: 50%;
+  position: relative;
+  font-weight: 900;
+  color: #fff;
+  text-align: center;
+  cursor: pointer;
+  transform-origin: 50% 50%;
+  -webkit-transform-origin: 50% 50%;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, sans-serif; /* optional */
+}
+
+.circular-text span {
+  position: absolute;
+  display: inline-block;
+  left: 50%;
+  top: 50%;
+  transform-origin: 0 0;
+  -webkit-transform-origin: 0 0;
+  transition: transform 0.5s cubic-bezier(0, 0, 0, 1);
+  letter-spacing: 0;      /* was 2px */
+  line-height: 1;
+  text-transform: uppercase;
+  user-select: none;
+}

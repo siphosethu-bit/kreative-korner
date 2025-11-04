@@ -1,0 +1,61 @@
+#root {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  text-align:  left;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+.top-nav {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 18px; background: #0c0c0e; border-bottom: 1px solid #1e1e22;
+}
+.brand { font-weight: 800; color: #fff; text-decoration: none; }
+.nav-right { display: flex; gap: 14px; }
+.nav-link { color: #c7c7d1; text-decoration: none; padding: 6px 8px; border-radius: 10px; }
+.nav-link.active { color: #111; background: #aee3ff; }
+
+.page-wrap { padding: 40px 20px; max-width: 1100px; margin: 0 auto; }
+.page-hero h1 { font-size: 48px; margin: 0 0 8px; }
+.page-sub { color: #b9bcc4; margin: 0 0 22px; }
+.contact-form { display:grid; gap:12px; max-width: 720px; }
+.contact-form input, .contact-form textarea {
+  background:#0f1115; border:1px solid #272a31; color:#e6e8ee; padding:12px 14px; border-radius:12px;
+}
+.btn { background:#fff; color:#111; border:none; padding:10px 16px; border-radius:12px; cursor:pointer; }

@@ -1,0 +1,89 @@
+/* src/styles/subscribe.css */
+
+.sub-modal__backdrop {
+  position: fixed; inset: 0; z-index: 9998;
+  background: rgba(0,0,0,.65);
+  backdrop-filter: blur(3px);
+  display: grid; place-items: center;
+  animation: subFadeIn .18s ease-out both;
+}
+
+@keyframes subFadeIn {
+  from { opacity: 0 } to { opacity: 1 }
+}
+
+.sub-modal {
+  width: min(880px, 92vw);
+  min-height: 420px;
+  background: #0d0f13;
+  border: 1px solid #1f232b;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 30px 120px rgba(0,0,0,.5);
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  position: relative;
+  animation: subPop .18s ease-out both;
+}
+
+@keyframes subPop {
+  from { transform: translateY(8px); opacity: 0 }
+  to   { transform: translateY(0);   opacity: 1 }
+}
+
+.sub-modal__left {
+  background: #0a0b0d;
+  display: grid; place-items: center;
+}
+.sub-modal__image {
+  width: 72%; height: auto; object-fit: contain;
+  filter: drop-shadow(0 10px 30px rgba(0,0,0,.35));
+}
+
+.sub-modal__right {
+  padding: clamp(18px, 3.5vw, 28px);
+  position: relative;
+}
+.sub-modal__close {
+  position: absolute; right: 12px; top: 8px;
+  font-size: 28px; line-height: 1;
+  color: #c9ced8; background: transparent; border: none; cursor: pointer;
+}
+.sub-modal__logo {
+  width: 180px; height: auto; margin: 6px 0 14px;
+}
+
+.sub-modal__title {
+  margin: 4px 0 6px;
+  font-size: clamp(18px, 3vw, 22px);
+}
+.sub-modal__desc { color: #aeb6c2; margin: 0 0 16px; }
+
+.sub-modal__form { display: grid; gap: 12px; }
+.sub-modal__input {
+  width: 100%;
+  background: #0f1217; color: #e8edf5;
+  border: 1px solid #2a313a;
+  border-radius: 12px; padding: 12px 14px;
+  outline: none;
+}
+.sub-modal__input:focus { border-color: #6bb7ff; }
+
+.sub-modal__btn {
+  background: #ffffff; color: #0a0b0d;
+  border: none; border-radius: 12px;
+  padding: 12px 16px; font-weight: 700; cursor: pointer;
+}
+.sub-modal__btn:disabled {
+  opacity: .6; cursor: not-allowed;
+}
+
+.sub-modal__agree {
+  display: flex; align-items: center; gap: 8px;
+  color: #96a0ad; font-size: 12px;
+}
+
+@media (max-width: 860px) {
+  .sub-modal { grid-template-columns: 1fr; }
+  .sub-modal__left { display: none; }
+}

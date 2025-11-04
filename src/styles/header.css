@@ -1,0 +1,56 @@
+/* src/styles/header.css */
+
+.kk-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  background: #000; /* Full black background */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.kk-logo-link {
+  display: flex;
+  align-items: center;
+}
+
+.kk-logo-img {
+  height: 34px;
+  width: auto;
+  filter: brightness(1.2);
+  transition: transform 0.3s ease;
+}
+
+.kk-logo-img:hover {
+  transform: scale(1.05);
+}
+
+.kk-header nav {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.kk-header nav a {
+  color: #fff; /* make nav links white */
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.kk-header nav a:hover {
+  background: #111; /* subtle dark hover */
+  color: #8effa2;   /* neon green hover to match theme */
+}
+
+.kk-header.scrolled {
+  background: rgba(0, 0, 0, 0.9);
+  transition: background 0.4s ease;
+}
